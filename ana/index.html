@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Algoritmos — Guia Interativo</title>
+  <meta name="description" content="Um site educativo sobre algoritmos: conceitos, exemplos, complexidade e exercícios." />
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--accent:#7dd3fc;--muted:#94a3b8;--glass: rgba(255,255,255,0.03)}
+    *{box-sizing:border-box}
+    body{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; margin:0;background:linear-gradient(180deg,#071025 0%, #071829 100%);color:#e6eef8;line-height:1.5}
+    header{padding:28px 20px;border-bottom:1px solid rgba(255,255,255,0.03);display:flex;align-items:center;gap:18px}
+    .brand{display:flex;flex-direction:column}
+    .brand h1{margin:0;font-size:20px;letter-spacing:0.4px} 
+    .brand p{margin:0;color:var(--muted);font-size:13px}
+    nav{margin-left:auto}
+    nav a{color:var(--muted);text-decoration:none;margin-left:14px;font-size:14px}
+    .container{max-width:1000px;margin:28px auto;padding:0 18px}
+    .grid{display:grid;grid-template-columns:1fr 340px;gap:20px}
+    main{background:var(--glass);padding:18px;border-radius:12px}
+    aside{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:12px;height:100%}
+    h2{margin-top:0}
+    .card{background:rgba(255,255,255,0.02);padding:14px;border-radius:10px;margin-bottom:12px}
+    pre{background:#031524;padding:12px;border-radius:8px;overflow:auto}
+    code{font-family:SFMono-Regular, Menlo, Monaco, 'Roboto Mono', monospace;font-size:13px}
+    .btn{display:inline-block;padding:8px 12px;border-radius:8px;background:linear-gradient(90deg,var(--accent),#60a5fa);color:#012;cursor:pointer;text-decoration:none;font-weight:600}
+    .muted{color:var(--muted)}
+    footer{color:var(--muted);padding:18px;text-align:center;font-size:13px}
+    .visual{height:200px;border-radius:8px;background:linear-gradient(90deg, rgba(125,211,252,0.06), rgba(96,165,250,0.02));display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:14px}
+    ul.check{padding-left:18px}
+    @media (max-width:880px){.grid{grid-template-columns:1fr}aside{order:2}.container{padding-bottom:40px}}
+  </style>
+</head>
+<body>
+  <header>
+    <div style="width:52px;height:52px;background:linear-gradient(135deg,#7dd3fc,#60a5fa);border-radius:12px;display:flex;align-items:center;justify-content:center;color:#012;font-weight:700">AL</div>
+    <div class="brand">
+      <h1>Algoritmos — Guia Interativo</h1>
+      <p>Conceitos, exemplos, complexidade e exercícios práticos.</p>
+    </div>
+    <nav>
+      <a href="#intro">Início</a>
+      <a href="#tipos">Tipos</a>
+      <a href="#complexidade">Complexidade</a>
+      <a href="#exemplos">Exemplos</a>
+      <a href="#exercicios">Exercícios</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <div class="grid">
+      <main>
+        <section id="intro" class="card">
+          <h2>O que é um algoritmo?</h2>
+          <p>Um <strong>algoritmo</strong> é uma sequência finita de instruções bem definidas para resolver um problema ou executar uma tarefa. Pense nele como uma receita de cozinha: entradas, passos e saída.</p>
+          <div class="visual">Fluxograma &amp; ideia visual (ex.: ordenar uma lista)</div>
+        </section>
+
+        <section id="tipos" class="card">
+          <h2>Tipos comuns de algoritmos</h2>
+          <ul class="check">
+            <li>Algoritmos de ordenação (ex.: Bubble, Merge, Quick)</li>
+            <li>Busca (Linear, Binária)</li>
+            <li>Algoritmos gulosos</li>
+            <li>Programação dinâmica</li>
+            <li>Grafos (BFS, DFS, Dijkstra)</li>
+            <li>Dividir e conquistar</li>
+          </ul>
+        </section>
+
+        <section id="complexidade" class="card">
+          <h2>Complexidade de tempo e espaço</h2>
+          <p class="muted">Medimos a eficiência de algoritmos em termos de <em>tempo</em> (quantas operações) e <em>espaço</em> (memória adicional). A notação Big-O descreve o comportamento no pior caso.</p>
+          <ul>
+            <li><strong>O(1)</strong> — tempo constante</li>
+            <li><strong>O(log n)</strong> — logarítmico (ex.: busca binária)</li>
+            <li><strong>O(n)</strong> — linear</li>
+            <li><strong>O(n log n)</strong> — comum em ordenações ótimas (merge, quick average)</li>
+            <li><strong>O(n²)</strong> — quadrático (ex.: bubble sort)</li>
+          </ul>
+        </section>
+
+        <section id="exemplos" class="card">
+          <h2>Exemplos com código</h2>
+          <h3>Busca Binária (JavaScript)</h3>
+          <pre><code>// recebe array ordenado e alvo
+function buscaBinaria(arr, alvo){
+  let l = 0, r = arr.length - 1;
+  while(l <= r){
+    const m = Math.floor((l + r) / 2);
+    if(arr[m] === alvo) return m;
+    if(arr[m] < alvo) l = m + 1;
+    else r = m - 1;
+  }
+  return -1;
+}
+</code></pre>
+
+          <h3>Bubble Sort (JavaScript)</h3>
+          <pre><code>function bubbleSort(a){
+  for(let i = 0; i &lt; a.length; i++){
+    for(let j = 0; j &lt; a.length - i - 1; j++){
+      if(a[j] &gt; a[j+1]){
+        [a[j], a[j+1]] = [a[j+1], a[j]];
+      }
+    }
+  }
+  return a;
+}
+</code></pre>
+          <p class="muted">Dica: rode esses exemplos no console do navegador ou num editor online como JSFiddle / CodePen.</p>
+        </section>
+
+        <section id="exercicios" class="card">
+          <h2>Exercícios rápidos</h2>
+          <ol>
+            <li>Implemente busca linear e compare com busca binária em um array grande.</li>
+            <li>Escreva uma versão recursiva do <em>merge sort</em>.</li>
+            <li>Dado um grafo simples, implemente BFS para encontrar o menor caminho em arestas.</li>
+          </ol>
+          <p>Quando terminar, envie o código e eu reviso para você.</p>
+        </section>
+
+        <section id="recursos" class="card">
+          <h2>Recursos para estudar</h2>
+          <ul>
+            <li>Livros: "Introduction to Algorithms" (CLRS)</li>
+            <li>Plataformas: HackerRank, LeetCode, Codeforces</li>
+            <li>Vídeos: canais educativos e cursos online (Khan Academy, Coursera)</li>
+          </ul>
+        </section>
+
+      </main>
+
+      <aside>
+        <div class="card">
+          <h3>Resumo rápido</h3>
+          <p class="muted">Definição, tipos e por que estudar algoritmos — melhoram pensamento lógico e eficiência de software.</p>
+        </div>
+
+        <div class="card">
+          <h3>Ferramentas úteis</h3>
+          <ul>
+            <li>Playgrounds JS</li>
+            <li>Visualizadores de algoritmos (visualgo.net)</li>
+            <li>Editores: VS Code</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Mini-interação</h3>
+          <p>Ordene um array de exemplo e veja o resultado:</p>
+          <input id="inputArray" type="text" placeholder="Ex: 5,3,8,1" style="width:100%;padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit;margin-bottom:8px">
+          <button class="btn" onclick="runBubble()">Ordenar (Bubble)</button>
+          <p id="output" class="muted" style="margin-top:10px"></p>
+        </div>
+
+        <div class="card">
+          <h3>Contato</h3>
+          <p class="muted">Quer que eu gere versões: PDF, React (single-file) ou um tutorial passo-a-passo? Peça aqui.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <footer>
+    Feito com ❤️ — Edite este template e peça melhorias a qualquer momento.
+  </footer>
+
+  <script>
+    function parseInput(){
+      const val = document.getElementById('inputArray').value.trim();
+      if(!val) return [];
+      return val.split(',').map(x => Number(x.trim())).filter(x => !Number.isNaN(x));
+    }
+    function bubbleSort(a){
+      for(let i=0;i<a.length;i++){
+        for(let j=0;j<a.length-i-1;j++){
+          if(a[j] > a[j+1]) [a[j], a[j+1]] = [a[j+1], a[j]];
+        }
+      }
+      return a;
+    }
+    function runBubble(){
+      const arr = parseInput();
+      if(arr.length === 0){
+        document.getElementById('output').textContent = 'Insira números separados por vírgula.';
+        return;
+      }
+      const sorted = bubbleSort(arr.slice());
+      document.getElementById('output').textContent = 'Resultado: ' + sorted.join(', ');
+    }
+  </script>
+</body>
+  
